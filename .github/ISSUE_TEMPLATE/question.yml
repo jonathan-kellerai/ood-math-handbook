@@ -1,0 +1,159 @@
+name: Question / Support Request
+description: Ask a question or get help with using the project
+labels: ["question", "support"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## Before You Ask
+
+        Thank you for reaching out! Before submitting your question, please help us serve you better:
+
+        1. **Check the Documentation** - Review the README, getting started guides, and FAQ first
+        2. **Search Existing Issues** - Your question may have already been answered in a closed issue or discussion
+        3. **Browse GitHub Discussions** - For general questions and best practices, GitHub Discussions may be a better place to ask
+        4. **Check Troubleshooting Guide** - See if your issue is covered in the Troubleshooting section
+
+        If you still need help after checking these resources, please provide as much detail as possible below!
+
+  - type: input
+    id: question_title
+    attributes:
+      label: Question Title
+      description: A concise summary of your question
+      placeholder: "e.g., How do I configure authentication with OAuth?"
+    validations:
+      required: true
+
+  - type: textarea
+    id: question_description
+    attributes:
+      label: Detailed Question
+      description: |
+        Please provide a clear, detailed explanation of what you're trying to do and what you need help with.
+        - What are you trying to accomplish?
+        - What is your use case?
+        - What specifically are you stuck on?
+      placeholder: |
+        Example:
+        I'm trying to set up OAuth2 authentication for my application. I've read the authentication guide,
+        but I'm unclear about how to handle the callback URL in a local development environment.
+        The documentation mentions environment variables, but I'm not sure which ones to set.
+    validations:
+      required: true
+
+  - type: textarea
+    id: what_tried
+    attributes:
+      label: What Have You Already Tried?
+      description: |
+        What steps have you already taken to solve this problem?
+        - What approaches have you attempted?
+        - What documentation or examples have you consulted?
+        - What were the results or error messages?
+      placeholder: |
+        Example:
+        - Followed the Getting Started guide step by step
+        - Checked the API documentation for authentication endpoints
+        - Tried setting OAUTH_CALLBACK_URL to http://localhost:3000/callback
+        - Got error: "Invalid redirect URI: localhost not allowed"
+        - Searched existing issues but found only Windows-specific answers
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Relevant Context
+      description: |
+        Provide information about your environment and setup.
+        Help us understand your specific situation better.
+      placeholder: |
+        **Environment**:
+        - **Project Version**: [e.g., 2.5.1]
+        - **Node.js Version**: [e.g., 20.10.0]
+        - **Python Version**: [e.g., 3.11.5, if applicable]
+        - **OS**: [Windows 11 / macOS 14.2 / Ubuntu 22.04]
+        - **Package Manager**: [npm / yarn / pnpm]
+
+        **Setup Details**:
+        - Development vs. Production environment
+        - Any custom configuration or modifications
+        - Relevant dependencies or integrations
+    validations:
+      required: true
+
+  - type: textarea
+    id: related_docs
+    attributes:
+      label: Links to Related Documentation
+      description: |
+        Share links to the documentation, examples, or resources you've already consulted.
+        This helps us understand what information was available to you and what might be missing.
+      placeholder: |
+        Example:
+        - [Getting Started Guide](https://github.com/OWNER/REPO#readme)
+        - [Stack Overflow answer](https://stackoverflow.com/questions/...)
+        - [GitHub Discussions](https://github.com/OWNER/REPO/discussions)
+    validations:
+      required: false
+
+  - type: textarea
+    id: code_sample
+    attributes:
+      label: Code Sample or Configuration (Optional)
+      description: Share relevant code snippets, configuration files, or error messages
+      placeholder: |
+        ```javascript
+        // Your code here
+        const client = new OAuth2Client({
+          clientID: process.env.OAUTH_CLIENT_ID,
+          clientSecret: process.env.OAUTH_CLIENT_SECRET,
+          redirectURL: process.env.OAUTH_CALLBACK_URL
+        });
+        ```
+
+        **Error Message** (if applicable):
+        ```
+        Error: Invalid redirect URI
+        ```
+      render: markdown
+
+  - type: textarea
+    id: expected_outcome
+    attributes:
+      label: Expected Outcome
+      description: What would a successful solution look like? What should happen?
+      placeholder: |
+        Example:
+        I expect to be able to authenticate locally using OAuth2 and have the application
+        accept my redirectURL as http://localhost:3000/callback during development, then
+        use the production URL in the live environment.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: verification
+    attributes:
+      label: Before Submitting
+      description: Please confirm you have completed the following
+      options:
+        - label: I have checked the official documentation and README
+          required: true
+        - label: I have searched existing issues and discussions for similar questions
+          required: true
+        - label: I have included my environment details (versions, OS, etc.)
+          required: true
+        - label: I have provided a clear, detailed description of my question
+          required: true
+        - label: This is a question/support request, not a bug report or feature request
+          required: true
+
+  - type: markdown
+    attributes:
+      value: |
+        ---
+
+        ## Have a Great Day!
+        Thank you for your question! Our community and maintainers will try to help as soon as possible.
+        If this is a time-sensitive issue, consider reaching out on our community chat or support channels.

@@ -1,0 +1,205 @@
+# STATUS: Disabled by default (manual trigger only)
+# To enable automatic triggers, uncomment the push/pull_request sections below.
+#
+# Reference: GitHub Standards and Best Practices guide
+
+name: CI
+
+on:
+  # Manual trigger - always available
+  workflow_dispatch:
+    inputs:
+      run_all:
+        description: "Run full CI suite"
+        type: boolean
+        default: true
+
+  # TODO: Uncomment when ready for automatic CI:
+  # push:
+  #   branches: [main, dev]
+  # pull_request:
+  #   branches: [main, dev]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NODE_VERSION: "22"
+  PYTHON_VERSION: "3.11"
+
+jobs:
+  # ============================================
+  # Validate PR title matches Conventional Commits + Jira key
+  # TODO: Enable Jira enforcement when connected
+  # ============================================
+  validate-pr:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validate PR title
+        uses: amannn/action-semantic-pull-request@v5
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          # TODO: Uncomment Jira key requirement when connected:
+          # subjectPattern: ^[A-Z]{2,}-\d+ .+$
+          # subjectPatternError: |
+          #   PR title must include Jira issue key.
+          #   Expected: <type>: <ISSUE-KEY> <description>
+          #   Example: feat: PROJ-123 add user authentication
+          types: |
+            feat
+            fix
+            docs
+            style
+            refactor
+            perf
+            test
+            chore
+            ci
+            build
+            revert
+          requireScope: false
+
+  # ============================================
+  # Validate branch naming convention
+  # TODO: Enable Jira enforcement when connected
+  # ============================================
+  validate-branch:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check branch name
+        run: |
+          branch="${{ github.head_ref }}"
+          echo "Checking branch: $branch"
+
+          # Allow main, dev, release branches
+          if [[ "$branch" =~ ^(main|dev|release/.*)$ ]]; then
+            echo "✓ Protected branch, skipping validation"
+            exit 0
+          fi
+
+          # Validate pattern: <type>/<description>
+          # TODO: Uncomment for Jira enforcement:
+          # pattern="^(feature|fix|bugfix|hotfix|chore|docs|refactor)/[A-Z]{2,}-[0-9]+-[a-z0-9-]+$"
+
+          # Current pattern (without Jira key requirement):
+          pattern="^(feature|fix|bugfix|hotfix|chore|docs|refactor)/[a-z0-9-]+$"
+
+          if [[ ! "$branch" =~ $pattern ]]; then
+            echo "::error::Branch name '$branch' doesn't match required pattern"
+            echo ""
+            echo "Expected format: <type>/<description>"
+            echo "  type: feature, fix, bugfix, hotfix, chore, docs, refactor"
+            echo "  description: lowercase with hyphens"
+            echo ""
+            echo "Examples:"
+            echo "  feature/add-user-auth"
+            echo "  fix/null-pointer-exception"
+            # TODO: Uncomment for Jira enforcement:
+            # echo "With Jira: feature/PROJ-123-add-user-auth"
+            exit 1
+          fi
+          echo "✓ Branch name valid"
+
+  # ============================================
+  # Validate commit messages
+  # ============================================
+  validate-commits:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Install commitlint
+        run: npm install @commitlint/cli @commitlint/config-conventional
+
+      - name: Validate commit messages
+        run: |
+          echo "Validating commits from ${{ github.event.pull_request.base.sha }} to HEAD"
+          npx commitlint --from ${{ github.event.pull_request.base.sha }} --to HEAD --verbose
+
+  # ============================================
+  # JavaScript/TypeScript Quality
+  # ============================================
+  quality-js:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+  # ============================================
+  # Markdown Quality
+  # ============================================
+  quality-docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Lint Markdown
+        run: npx markdownlint-cli2 "**/*.md" "#node_modules"
+
+  # ============================================
+  # Security Scanning
+  # ============================================
+  security:
+    runs-on: ubuntu-latest
+    permissions:
+      security-events: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run Trivy vulnerability scanner
+        uses: aquasecurity/trivy-action@0.33.1
+        with:
+          scan-type: "fs"
+          scan-ref: "."
+          format: "sarif"
+          output: "trivy-results.sarif"
+
+      - name: Upload Trivy scan results
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: "trivy-results.sarif"
+
+  # ============================================
+  # All checks must pass
+  # ============================================
+  all-checks:
+    if: always()
+    needs: [validate-pr, validate-branch, validate-commits, quality-js, quality-docs, security]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check all jobs
+        run: |
+          if [[ "${{ needs.validate-pr.result }}" == "failure" ]] || \
+             [[ "${{ needs.validate-branch.result }}" == "failure" ]] || \
+             [[ "${{ needs.validate-commits.result }}" == "failure" ]] || \
+             [[ "${{ needs.quality-js.result }}" == "failure" ]] || \
+             [[ "${{ needs.quality-docs.result }}" == "failure" ]] || \
+             [[ "${{ needs.security.result }}" == "failure" ]]; then
+            exit 1
+          fi

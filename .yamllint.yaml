@@ -1,0 +1,53 @@
+# yamllint Configuration
+# Prettier-compatible settings for consistent formatting
+# Docs: https://yamllint.readthedocs.io/
+---
+extends: default
+
+rules:
+  # Line length (match Prettier default)
+  line-length:
+    max: 160
+    level: warning
+
+  # Prettier compatibility: single space for inline comments
+  comments:
+    min-spaces-from-content: 1
+
+  # Prettier compatibility: flexible braces spacing
+  braces:
+    min-spaces-inside: 0
+    max-spaces-inside: 1
+
+  # Prettier strips document separators, so disable this rule
+  document-start: disable
+
+  # Standard 2-space indentation
+  indentation:
+    spaces: 2
+    indent-sequences: true
+
+  # Warn on trailing spaces
+  trailing-spaces: {}
+
+  # Check for implicit octals (prevents Norway problem)
+  octal-values:
+    forbid-implicit-octal: true
+
+  # Empty values allowed
+  empty-values:
+    forbid-in-block-mappings: false
+    forbid-in-flow-mappings: false
+
+  # Truthy values
+  truthy:
+    allowed-values: ["true", "false", "yes", "no"]
+    check-keys: false
+
+ignore: |
+  node_modules/
+  .venv/
+  .git/
+  dist/
+  build/
+  .tmp/

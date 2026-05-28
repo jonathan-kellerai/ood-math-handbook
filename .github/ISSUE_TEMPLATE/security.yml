@@ -1,0 +1,158 @@
+name: Security Issue (Low Severity)
+description: Report a low-severity security concern (for critical issues, see SECURITY.md)
+title: "[SECURITY] "
+labels: ["security", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## ⚠️ Security Report Guidelines
+
+        **IMPORTANT**: Please read carefully before submitting.
+
+        ### When to use this template:
+        - ✅ Low-severity security issues that can be discussed publicly
+        - ✅ Security concerns with minimal risk or easy mitigations
+        - ✅ Issues that don't compromise user data or system integrity
+
+        ### When NOT to use this template:
+        - ❌ **Critical or high-severity vulnerabilities** - See [SECURITY.md](../SECURITY.md) for responsible disclosure
+        - ❌ Issues affecting user data confidentiality or integrity
+        - ❌ Remote code execution, authentication bypass, or privilege escalation
+        - ❌ Any vulnerability that could be exploited to cause significant harm
+
+        **If you're unsure whether an issue is critical, assume it is and report it privately via SECURITY.md.**
+
+  - type: markdown
+    attributes:
+      value: |
+        ## Issue Details
+
+  - type: textarea
+    id: title
+    attributes:
+      label: Security Issue Title
+      description: Provide a clear, concise title for this security concern
+      placeholder: |
+        e.g., "Weak password validation allows common patterns"
+    validations:
+      required: true
+
+  - type: markdown
+    attributes:
+      value: |
+        ### 🟢 Severity: Low
+
+        This template is for **low-severity issues only** (minimal risk, straightforward mitigation available).
+
+        For medium, high, or critical severity issues, please follow the responsible disclosure process in [SECURITY.md](../SECURITY.md).
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Description of Security Concern
+      description: Clearly describe the security issue and why it matters
+      placeholder: |
+        Explain the security concern in detail:
+        - What is the vulnerability or security weakness?
+        - Why is this a security issue?
+        - What could an attacker or bad actor do with this?
+    validations:
+      required: true
+
+  - type: textarea
+    id: affected_components
+    attributes:
+      label: Affected Components/Files
+      description: Which components, files, or modules are affected by this issue?
+      placeholder: |
+        - File: `src/auth/validate.js`
+        - Component: Authentication module
+        - Library/Dependency: [if applicable]
+        - Configuration: [if applicable]
+    validations:
+      required: true
+
+  - type: textarea
+    id: impact
+    attributes:
+      label: Potential Impact
+      description: What is the potential impact if this issue is exploited?
+      placeholder: |
+        - Could affect [user base/component]
+        - Potential for [type of attack/compromise]
+        - Risk level: [low/acceptable/manageable because...]
+    validations:
+      required: true
+
+  - type: textarea
+    id: current_behavior
+    attributes:
+      label: Current Behavior
+      description: Describe how the system currently behaves in relation to this security issue
+      placeholder: |
+        The system currently [describes current vulnerable behavior].
+        This allows [describes potential misuse].
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps_to_reproduce
+    attributes:
+      label: Steps to Reproduce (if applicable)
+      description: Provide steps to demonstrate the security concern
+      placeholder: |
+        1. [Step 1]
+        2. [Step 2]
+        3. [Step 3]
+        4. Observe [security issue manifests]
+      render: markdown
+
+  - type: textarea
+    id: suggested_fix
+    attributes:
+      label: Suggested Fix (optional)
+      description: If you have suggestions on how to fix this, please share them
+      placeholder: |
+        Suggested remediation:
+        - [Fix approach 1]
+        - [Fix approach 2]
+        - Implementation details: [if applicable]
+      render: markdown
+
+  - type: textarea
+    id: references
+    attributes:
+      label: References
+      description: Links to CVEs, security advisories, OWASP resources, or related discussions
+      placeholder: |
+        - OWASP: [link]
+        - CWE: [link]
+        - Similar issue: [link]
+        - Security best practice: [link]
+
+  - type: checkboxes
+    id: verification
+    attributes:
+      label: Verification
+      description: Please confirm the following before submitting
+      options:
+        - label: "I have read SECURITY.md and confirmed this is NOT a critical/high-severity vulnerability"
+          required: true
+        - label: "This is a low-severity security issue appropriate for public disclosure"
+          required: true
+        - label: "I have provided sufficient detail for the maintainers to understand and verify the issue"
+          required: true
+        - label: "I have searched existing issues to avoid duplicates"
+          required: true
+
+  - type: textarea
+    id: additional_context
+    attributes:
+      label: Additional Context
+      description: Add any other information that might be helpful
+      placeholder: |
+        - Workaround: [if a temporary mitigation exists]
+        - Affected versions: [which versions are impacted]
+        - Related issues: [link to #issues]
+        - Environment: [any specific conditions that trigger this]

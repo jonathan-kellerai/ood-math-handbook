@@ -1,0 +1,14 @@
+blank_issues_enabled: false
+
+contact_links:
+  - name: Documentation
+    url: https://github.com/OWNER/REPO#readme
+    about: "Browse our documentation for guides, tutorials, and API reference"
+
+  - name: Questions & Discussions
+    url: https://github.com/OWNER/REPO/discussions
+    about: "Ask questions, share ideas, and discuss topics with the community"
+
+  - name: Security Policy
+    url: https://github.com/OWNER/REPO/security/policy
+    about: "Report security vulnerabilities responsibly. Please do not open public issues for security concerns"

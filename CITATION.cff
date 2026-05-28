@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "OOD Math Handbook"
+type: software
+abstract: "Interactive mathematical reference dashboard for the OOD Math Handbook, featuring comprehensive citations from 50 curated papers across 10 active mathematical frameworks."
+authors:
+  - family-names: Bowe
+    given-names: "Jonathan A."
+version: "3.1.2"
+date-released: "2026-05-20"
+license: MIT
+repository-code: "https://github.com/jonathan-kellerai/ood-math-handbook"
+url: "https://github.com/jonathan-kellerai/ood-math-handbook"
+keywords:
+  - out-of-distribution
+  - ood-detection
+  - mathematical-foundations
+  - deep-learning
+  - uncertainty-quantification
+  - autonomous-systems

@@ -1,0 +1,40 @@
+# CodeQL Configuration
+# For detailed documentation, see docs/codeql-guide.md
+# Reference: https://docs.github.com/en/code-security/code-scanning/creating-an-advanced-setup-for-code-scanning/customizing-your-advanced-setup-for-code-scanning
+
+name: "CodeQL Security Configuration"
+
+# Use security-and-quality suite for comprehensive coverage
+queries:
+  - uses: security-and-quality
+
+# Include only source code directories
+paths:
+  - src
+  - lib
+  - app
+  - packages
+
+# Exclude dependencies, build artifacts, and test files
+paths-ignore:
+  - node_modules
+  - dist
+  - build
+  - coverage
+  - .next
+  - venv
+  - env
+  - .venv
+  - vendor
+  - __pycache__
+  - "**/*.test.js"
+  - "**/*.test.ts"
+  - "**/*.spec.js"
+  - "**/*.spec.ts"
+  - "**/test/**"
+  - "**/tests/**"
+  - "**/testing/**"
+  - "**/*.fixture.js"
+  - "**/*.fixture.ts"
+  - .github/workflows
+  - .git

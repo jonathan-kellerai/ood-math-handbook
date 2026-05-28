@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.env
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build
+build/
+*.egg-info/
+
+# Test
+.coverage
+htmlcov/
+.pytest_cache/
+
+# Python type-check + temp caches
+.tmp/
+.mypy_cache/
+.ruff_cache/
+
+# Logs
+*.log
+
+# the project internal dev-config tree (not for public repo)
+.claude/
+.beads/
+
+# Untracked handoff / internal artifacts that must never publish
+KICKOFF-PROMPT.md
+RESTART-KICKOFF.md
+docs/atlas.html
+.claude-tmp/
+artifacts/

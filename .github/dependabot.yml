@@ -1,0 +1,379 @@
+# Dependabot Configuration
+# This file configures automated dependency updates and security patches
+# Reference: https://docs.github.com/en/code-security/dependabot/dependabot-version-updates
+
+version: 2
+
+updates:
+  # ============================================================================
+  # Node.js Dependencies (npm)
+  # ============================================================================
+  # Handles package.json and lock file updates for Node.js projects
+  # - npm package manager support
+  # - Auto-groups minor and patch updates
+  # - Weekly checks for new versions
+  - package-ecosystem: "npm"
+    directory: "/" # Root level package.json
+    schedule:
+      # Check for updates weekly on Mondays at 9:00 AM UTC
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "UTC"
+
+    # Version update strategy
+    open-pull-requests-limit: 30
+    pull-request-branch-name:
+      separator: "/" # Creates branches like "dependabot/npm/main/..."
+
+    # Allow updates to bundled dependencies and lock file updates
+    allow:
+      - dependency-type: "all" # all, direct, indirect
+
+    # Group dependency updates to reduce PR noise
+    groups:
+      # Production dependencies grouped by update type
+      production-patch:
+        dependency-type: "production"
+        update-types: ["patch"]
+      production-minor:
+        dependency-type: "production"
+        update-types: ["minor"]
+      production-major:
+        dependency-type: "production"
+        update-types: ["major"]
+
+      # Development dependencies grouped separately
+      development:
+        dependency-type: "development"
+        update-types: ["patch", "minor", "major"]
+
+      # Testing and build tool updates
+      test-tools:
+        patterns:
+          - "jest*"
+          - "vitest*"
+          - "mocha*"
+          - "chai*"
+          - "webpack*"
+          - "rollup*"
+          - "vite*"
+          - "eslint*"
+          - "prettier*"
+          - "typescript*"
+
+      # Security patches (auto-merge enabled)
+      security-patch:
+        applies-to: ["security-updates"]
+        patterns: ["*"]
+        update-types: ["patch"]
+
+    # Commit message customization
+    commit-message:
+      prefix: "chore(deps):"
+      include: "scope"
+
+    # PR labels and metadata
+    labels:
+      - "dependencies"
+      - "npm"
+
+    # Automatically assign reviewers
+    reviewers:
+      # Optionally specify team or individual reviewers
+      # - "team-name"
+
+    # Target specific branch (optional)
+    target-branch: "main"
+
+    # Ignore specific packages
+    ignore:
+      # Example: ignore major version updates for stable packages
+      # - dependency-name: "react"
+      #   update-types: ["version-update:semver-major"]
+
+  # ============================================================================
+  # Python Dependencies (pip/uv)
+  # ============================================================================
+  # Handles requirements.txt, setup.py, pyproject.toml, and Poetry updates
+  # - Supports pip, pipenv, poetry, uv
+  # - Grouped by dependency type and update severity
+  # - Weekly checks
+  - package-ecosystem: "pip"
+    directory: "/" # Root level requirements files
+    schedule:
+      interval: "weekly"
+      day: "tuesday"
+      time: "10:00"
+      timezone: "UTC"
+
+    open-pull-requests-limit: 25
+    pull-request-branch-name:
+      separator: "/" # Creates branches like "dependabot/pip/main/..."
+
+    # Group Python dependencies strategically
+    groups:
+      # Core framework updates
+      core-dependencies:
+        patterns:
+          - "django*"
+          - "flask*"
+          - "fastapi*"
+          - "sqlalchemy*"
+
+      # Data science and ML packages
+      data-science:
+        patterns:
+          - "numpy*"
+          - "pandas*"
+          - "scikit-learn*"
+          - "tensorflow*"
+          - "torch*"
+          - "pytorch*"
+
+      # API and async packages
+      async-packages:
+        patterns:
+          - "aiohttp*"
+          - "httpx*"
+          - "requests*"
+
+      # Testing and QA tools
+      testing:
+        dependency-type: "development"
+        patterns:
+          - "pytest*"
+          - "pytest-cov*"
+          - "pytest-django*"
+          - "tox*"
+          - "coverage*"
+          - "black*"
+          - "flake8*"
+          - "mypy*"
+          - "ruff*"
+
+      # Security patches (auto-merge)
+      security-minor:
+        applies-to: ["security-updates"]
+        update-types: ["patch", "minor"]
+
+    # Commit message format
+    commit-message:
+      prefix: "chore(deps):"
+      include: "scope"
+
+    # Labels for Python dependency PRs
+    labels:
+      - "dependencies"
+      - "python"
+
+    # Target main branch
+    target-branch: "main"
+
+    # Ignore specific packages or versions
+    ignore:
+      # Example: pin specific packages to major versions
+      # - dependency-name: "django"
+      #   update-types: ["version-update:semver-major"]
+
+  # ============================================================================
+  # GitHub Actions
+  # ============================================================================
+  # Keeps workflow files and action versions up-to-date
+  # - Monthly checks (less frequent than dependencies)
+  # - Auto-merge patch updates
+  # - Separate group for breaking changes
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+      time: "02:00"
+      timezone: "UTC"
+
+    open-pull-requests-limit: 10
+
+    # Group action updates
+    groups:
+      # Patch/minor updates can be merged automatically
+      patch-and-minor:
+        update-types: ["patch", "minor"]
+
+      # Major version updates require manual review
+      major-updates:
+        update-types: ["major"]
+
+    # Commit message
+    commit-message:
+      prefix: "ci:"
+      include: "scope"
+
+    # Labels
+    labels:
+      - "github-actions"
+      - "ci/cd"
+
+    # Target main branch
+    target-branch: "main"
+
+  # ============================================================================
+  # Docker Images (Optional)
+  # ============================================================================
+  # Uncomment to enable Docker image dependency updates
+  # Useful for Dockerfile, docker-compose.yml, and multi-stage builds
+  # - package-ecosystem: "docker"
+  #   directory: "/"
+  #   schedule:
+  #     interval: "weekly"
+  #     day: "wednesday"
+  #     time: "11:00"
+  #     timezone: "UTC"
+  #
+  #   open-pull-requests-limit: 15
+  #
+  #   groups:
+  #     # Base images (OS, runtime)
+  #     base-images:
+  #       patterns:
+  #         - "node:*"
+  #         - "python:*"
+  #         - "ubuntu:*"
+  #         - "alpine:*"
+  #
+  #   labels:
+  #     - "dependencies"
+  #     - "docker"
+  #
+  #   target-branch: "main"
+
+  # ============================================================================
+  # Go Modules (Optional)
+  # ============================================================================
+  # Uncomment to enable Go dependency updates for go.mod/go.sum
+  # - package-ecosystem: "gomod"
+  #   directory: "/"
+  #   schedule:
+  #     interval: "weekly"
+  #     day: "thursday"
+  #     time: "12:00"
+  #     timezone: "UTC"
+  #
+  #   labels:
+  #     - "dependencies"
+  #     - "go"
+
+  # ============================================================================
+  # Composer (PHP) (Optional)
+  # ============================================================================
+  # Uncomment to enable PHP dependency updates for composer.json/composer.lock
+  # - package-ecosystem: "composer"
+  #   directory: "/"
+  #   schedule:
+  #     interval: "weekly"
+  #     day: "friday"
+  #     time: "13:00"
+  #     timezone: "UTC"
+  #
+  #   labels:
+  #     - "dependencies"
+  #     - "php"
+
+# ============================================================================
+# SECURITY UPDATES CONFIGURATION
+# ============================================================================
+# These settings apply to all security vulnerability updates detected by
+# Dependabot, separate from version update schedules.
+#
+# Security patches are highest priority and should be:
+# 1. Reviewed quickly (even out of schedule)
+# 2. Auto-merged for patch versions when CI passes
+# 3. Never ignored (unless truly unfixable)
+# 4. Labeled and tracked separately
+#
+# Dependabot will create pull requests for any CVE/security advisory that
+# affects your project, regardless of the schedule defined above.
+# These typically appear within hours of disclosure.
+
+# ============================================================================
+# BEST PRACTICES
+# ============================================================================
+# 1. AUTO-MERGE SETTINGS
+#    Enable "Auto-merge" in repository settings for:
+#    - Patch updates from Dependabot
+#    - Minor updates with strong test coverage
+#    Set to "squash and merge" for cleaner history
+#
+# 2. BRANCH PROTECTION
+#    Require status checks to pass before merge:
+#    - Lint checks
+#    - Unit tests
+#    - Integration tests
+#    - Security scans
+#
+# 3. REVIEWING STRATEGY
+#    - Patch updates: Quick automated merge
+#    - Minor updates: Review changelog for breaking changes
+#    - Major updates: Full regression testing required
+#    - Security patches: Prioritize for immediate merge
+#
+# 4. MONOREPO HANDLING
+#    For monorepos, add entries for subdirectories:
+#    - package-ecosystem: "npm"
+#      directory: "/packages/frontend"
+#    - package-ecosystem: "npm"
+#      directory: "/packages/backend"
+#
+# 5. CRISIS MANAGEMENT
+#    If flooded with PRs:
+#    - Increase open-pull-requests-limit to consolidate
+#    - Temporarily increase schedule intervals
+#    - Use ignore rules for known problematic packages
+#    - Batch major version upgrades manually
+#
+# 6. SECURITY WORKFLOW
+#    Create a separate workflow that:
+#    - Runs security audits on dependency PRs
+#    - Checks for transitive vulnerabilities
+#    - Validates license compliance
+#    - Posts summaries to Slack/teams
+
+# ============================================================================
+# EXAMPLE: MONOREPO CONFIGURATION
+# ============================================================================
+# If this is a monorepo, add sections for each package:
+#
+# - package-ecosystem: "npm"
+#   directory: "/packages/api"
+#   schedule:
+#     interval: "weekly"
+#     day: "monday"
+#     time: "09:00"
+#   labels: ["dependencies", "api"]
+#   target-branch: "main"
+#
+# - package-ecosystem: "npm"
+#   directory: "/packages/web"
+#   schedule:
+#     interval: "weekly"
+#     day: "monday"
+#     time: "10:00"
+#   labels: ["dependencies", "web"]
+#   target-branch: "main"
+
+# ============================================================================
+# TROUBLESHOOTING
+# ============================================================================
+# Q: Why are no PRs being created?
+# A: Check if Dependabot is enabled in Settings > Code security
+#
+# Q: How to disable updates for specific package?
+# A: Use the 'ignore' section with dependency-name and update-types
+#
+# Q: Can I test Dependabot locally?
+# A: Use 'dependabot-cli' Docker image or GitHub Actions
+#
+# Q: How to handle transitive dependencies?
+# A: Set allow: [dependency-type: "all"] to track indirect deps
+#
+# Q: What about security-only mode?
+# A: Use security-updates-enabled: true and disable version updates
+#    by omitting the update entries

@@ -1,0 +1,112 @@
+name: Documentation Issue
+description: Report missing, outdated, or unclear documentation
+labels: ["documentation"]
+assignees: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve our documentation! Please provide details about what needs to be documented, updated, or clarified.
+
+  - type: input
+    id: doc_title
+    attributes:
+      label: Documentation Title
+      description: What is the title or topic of the documentation being addressed?
+      placeholder: "e.g., API Authentication Guide, Installation Instructions, Contributing Guide"
+    validations:
+      required: true
+
+  - type: input
+    id: doc_location
+    attributes:
+      label: Document Path/Location
+      description: Where is this documentation located, or where should it be created? (e.g., docs/api/auth.md, README.md, wiki/)
+      placeholder: "e.g., docs/guides/authentication.md or /wiki/Getting-Started"
+    validations:
+      required: true
+
+  - type: textarea
+    id: issue_description
+    attributes:
+      label: What's Missing, Outdated, or Unclear?
+      description: Describe what's wrong with the current documentation or what needs to be added
+      placeholder: |
+        - The current authentication guide doesn't explain OAuth flow
+        - Installation steps are missing for macOS
+        - The API endpoint descriptions are confusing
+        - This section references a deprecated library
+    validations:
+      required: true
+
+  - type: dropdown
+    id: change_type
+    attributes:
+      label: Type of Change
+      description: What kind of documentation change is needed?
+      options:
+        - New documentation
+        - Update existing documentation
+        - Fix error or typo
+        - Clarification or reorganization
+        - Add examples or code samples
+        - Improve formatting or structure
+    validations:
+      required: true
+
+  - type: dropdown
+    id: audience
+    attributes:
+      label: Primary Audience
+      description: Who is the target audience for this documentation?
+      multiple: true
+      options:
+        - End users
+        - Developers
+        - Contributors
+        - API consumers
+        - Maintainers
+        - All audiences
+    validations:
+      required: true
+
+  - type: textarea
+    id: suggested_improvements
+    attributes:
+      label: Suggested Improvements (Optional)
+      description: Do you have suggestions for how to fix or improve this documentation?
+      placeholder: |
+        Here's what I think would help:
+        - Add a step-by-step walkthrough
+        - Include code examples in Python, JavaScript, and Go
+        - Add a troubleshooting section
+        - Create a diagram showing the workflow
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional Context
+      description: Any other information that would be helpful (screenshots, relevant links, related issues, etc.)
+      placeholder: "e.g., Link to confusing section, related issues #123, user feedback from Slack"
+
+  - type: input
+    id: related_issues
+    attributes:
+      label: Related Issues
+      description: Are there related issues or discussions? (e.g., #123, #456)
+      placeholder: "#123, #456"
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Documentation Checklist
+      description: Make sure the documentation follows these standards
+      options:
+        - label: The issue clearly describes what needs to be documented or updated
+          required: false
+        - label: The intended audience for this documentation is identified
+          required: false
+        - label: Examples or use cases are included or suggested
+          required: false
+        - label: This documentation should be discoverable from the main documentation index
+          required: false

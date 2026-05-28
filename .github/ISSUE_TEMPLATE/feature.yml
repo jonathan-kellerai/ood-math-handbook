@@ -1,0 +1,184 @@
+name: Feature Request
+description: Propose a new feature or enhancement to the project
+title: "[FEATURE] "
+labels: ["type:feature", "status:triage"]
+assignees: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## Feature Request
+        Thank you for contributing to our project! Please fill out this template to help us understand your feature request clearly.
+
+  - type: input
+    id: feature_title
+    attributes:
+      label: Feature Title
+      description: A concise title that summarizes the feature
+      placeholder: "e.g., Add dark mode toggle to user preferences"
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem_statement
+    attributes:
+      label: Problem Statement
+      description: |
+        What problem does this feature solve? Who is affected?
+        - What is the current limitation or pain point?
+        - What user needs are not being met?
+        - What would improve the user experience?
+      placeholder: |
+        Example:
+        Users working in low-light environments find the bright interface straining on their eyes.
+        There is no way to customize the color scheme to reduce eye strain during evening hours.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposed_solution
+    attributes:
+      label: Proposed Solution
+      description: |
+        Describe your proposed implementation or solution.
+        - How should this feature work?
+        - What is the user interaction flow?
+        - Any technical approach you suggest?
+      placeholder: |
+        Example:
+        Add a Settings page with a "Appearance" section containing:
+        - Theme selector (Light/Dark/Auto)
+        - Auto-enable dark mode based on system preferences
+        - Time-based scheduling (dark mode between sunset and sunrise)
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternative Approaches Considered
+      description: |
+        What other approaches did you consider?
+        - Why were they rejected or considered less ideal?
+        - What are the trade-offs?
+      placeholder: |
+        Example:
+        1. Browser extension approach - rejected because it adds complexity for users
+        2. CSS-in-JS theme system - simpler but less flexible for future customization
+        3. Theme URL parameter - dismissed as not discoverable to most users
+    validations:
+      required: false
+
+  - type: textarea
+    id: acceptance_criteria
+    attributes:
+      label: Acceptance Criteria & Requirements
+      description: |
+        What conditions must be met for this feature to be considered complete?
+        Use a checklist format for clarity.
+      placeholder: |
+        Example:
+        - [ ] Dark mode theme is visually consistent across all pages
+        - [ ] All interactive elements remain functional in dark mode
+        - [ ] User preference persists across sessions
+        - [ ] Respects system-level dark mode preference on first visit
+        - [ ] Performance impact is negligible (<5ms load time increase)
+        - [ ] All existing tests pass
+        - [ ] Documentation updated for users and developers
+    validations:
+      required: true
+
+  - type: textarea
+    id: related_issues
+    attributes:
+      label: Related Issues or Duplicates
+      description: |
+        Are there existing issues related to this feature request?
+        - Link any duplicates or related issues
+        - Explain how this feature differs if applicable
+      placeholder: |
+        Example:
+        - Related: #123 (Add theme customization)
+        - Related: #456 (Accessibility improvements)
+        - Differs by: This focuses on appearance preferences rather than general accessibility
+    validations:
+      required: false
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority Level
+      description: How important is this feature?
+      options:
+        - "🔴 Critical (Blocks core functionality or is a critical user need)"
+        - "🟠 High (Important improvement, frequently requested)"
+        - "🟡 Medium (Nice to have, improves UX, moderate priority)"
+        - "🟢 Low (Enhancement, nice-to-have, can be deferred)"
+      default: 2
+    validations:
+      required: true
+
+  - type: dropdown
+    id: change_type
+    attributes:
+      label: Type of Change
+      description: What type of changes does this feature introduce?
+      options:
+        - "UI/Frontend (Visual or interactive changes)"
+        - "API/Backend (Core logic or API changes)"
+        - "Internal (Refactoring, tooling, infrastructure)"
+        - "Documentation (Docs, guides, examples)"
+        - "Multiple types (combination of above)"
+      default: 0
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: labels
+    attributes:
+      label: Suggested Labels
+      description: Select relevant labels to help categorize this feature
+      options:
+        - label: "enhancement"
+        - label: "ui"
+        - label: "api"
+        - label: "performance"
+        - label: "accessibility"
+        - label: "documentation"
+        - label: "good-first-issue"
+
+  - type: input
+    id: milestone
+    attributes:
+      label: Target Milestone
+      description: Which release or milestone should this target? (optional)
+      placeholder: "e.g., v2.0, Q1 2024"
+    validations:
+      required: false
+
+  - type: textarea
+    id: implementation_notes
+    attributes:
+      label: Implementation Notes
+      description: Any additional context, links, or technical notes
+      placeholder: |
+        - Design mockups: https://...
+        - API design doc: https://...
+        - Related research: https://...
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Before Submitting
+      description: Please confirm you have completed the following
+      options:
+        - label: "I have searched for existing issues to avoid duplicates"
+          required: true
+        - label: "This feature aligns with the project's goals and vision"
+          required: true
+        - label: "I have provided sufficient detail for the team to understand the request"
+          required: true
+        - label: "I am willing to help implement or test this feature"
+          required: false

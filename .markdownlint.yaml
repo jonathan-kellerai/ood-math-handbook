@@ -1,0 +1,217 @@
+# the project Markdownlint Configuration
+#
+# Cross-platform Markdown standards based on CommonMark + GFM
+# Reference: Markdown Standards That Work Everywhere guide
+---
+# Default state for all rules
+default: true
+
+# ============================================
+# Headings
+# ============================================
+
+# MD001: Heading levels should only increment by one level at a time
+heading-increment: true
+
+# MD003: Heading style - ATX style only (#, ##, ###)
+heading-style:
+  style: atx
+
+# MD022: Headings should be surrounded by blank lines
+blanks-around-headings:
+  lines_above: 1
+  lines_below: 1
+
+# MD024: No duplicate headings (allow in different sections)
+no-duplicate-heading:
+  siblings_only: true
+
+# MD025: Single H1 per document
+single-h1: true
+
+# MD041: First line should be a top-level heading
+# front_matter_title matches both generic "title:" AND Claude Code component
+# "name:" so that plugin SKILL.md, agent.md, and hooks.json files satisfy
+# this rule via their frontmatter — no project-level override needed.
+first-line-heading:
+  level: 1
+  front_matter_title: "^\\s*(title|name)\\s*[:=]"
+
+# ============================================
+# Lists
+# ============================================
+
+# MD004: Unordered list style - consistent dashes
+ul-style:
+  style: dash
+
+# MD005: Consistent list item indentation
+list-indent: true
+
+# MD007: Unordered list indentation - 2 spaces
+ul-indent:
+  indent: 2
+  start_indented: false
+
+# MD029: Ordered list item prefix - allow 1. 1. 1. style
+# "one_or_ordered" allows either all-1s or sequential
+# supporting code blocks between items
+
+ol-prefix:
+  style: one_or_ordered
+
+# MD030: Spaces after list markers
+list-marker-space:
+  ul_single: 1
+  ul_multi: 1
+  ol_single: 1
+  ol_multi: 1
+
+# MD032: Lists should be surrounded by blank lines
+blanks-around-lists: true
+
+# ============================================
+# Code Blocks
+# ============================================
+
+# MD014: Dollar signs in commands - don't use $ prefix
+commands-show-output: true
+
+# MD031: Fenced code blocks should be surrounded by blank lines
+blanks-around-fences: true
+
+# MD040: Fenced code blocks should have a language specified
+fenced-code-language: true
+
+# MD046: Code block style - fenced only
+code-block-style:
+  style: fenced
+
+# MD048: Fenced code fence style - backticks
+code-fence-style:
+  style: backtick
+
+# ============================================
+# Spacing and Whitespace
+# ============================================
+
+# MD009: No trailing spaces (except 2 for line break)
+no-trailing-spaces:
+  br_spaces: 2
+  list_item_empty_lines: false
+
+# MD010: No hard tabs
+no-hard-tabs:
+  code_blocks: false
+  spaces_per_tab: 2
+
+# MD012: No multiple consecutive blank lines
+no-multiple-blanks:
+  maximum: 1
+
+# MD047: Files should end with a single newline character
+single-trailing-newline: true
+
+# ============================================
+# Line Length
+# ============================================
+
+# MD013: Line length - disabled (too noisy for docs/changelogs)
+line-length: false
+
+# ============================================
+# Links and Images
+# ============================================
+
+# MD034: No bare URLs
+no-bare-urls: true
+
+# MD039: No spaces inside link text
+no-space-in-links: true
+
+# MD042: No empty links
+no-empty-links: true
+
+# MD045: Images should have alt text
+no-alt-text: true
+
+# MD053: Link and image reference definitions should be needed
+link-image-reference-definitions:
+  ignored_definitions:
+    - "//"
+
+# ============================================
+# Emphasis and Formatting
+# ============================================
+
+# MD036: No emphasis as heading substitute
+no-emphasis-as-heading:
+  punctuation: ".,;:!?。，；：！？"
+
+# MD037: No spaces inside emphasis markers
+no-space-in-emphasis: true
+
+# MD049: Emphasis style - asterisks
+emphasis-style:
+  style: asterisk
+
+# MD050: Strong style - asterisks
+strong-style:
+  style: asterisk
+
+# ============================================
+# HTML and Raw Content
+# ============================================
+
+# MD033: Allow some inline HTML
+no-inline-html:
+  allowed_elements:
+    - br
+    - details
+    - summary
+    - sub
+    - sup
+    - kbd
+    - img
+    - a
+    - example
+    - commentary
+    - anti-pattern
+    - uses
+    - function
+    - Task
+    - path
+    - type
+    - url
+    - text
+    - case
+    - issue-id
+    - repository
+    - jira-export-file
+    - jira-url-or-key
+    - label-name
+    - path-or-url
+    - path-to-scan
+    - page-slug
+    - session-id
+    - cli-tool
+
+# ============================================
+# File Structure
+# ============================================
+
+# MD028: Blank line inside blockquote
+no-blanks-blockquote: false
+
+# MD035: Horizontal rule style
+hr-style:
+  style: "---"
+
+# MD043: Required heading structure (disabled - project-specific)
+required-headings: false
+
+# MD044: Proper names should have correct capitalization (disabled)
+proper-names: false
+
+# MD060: Table column style — compact pipes are intentional
+MD060: false
