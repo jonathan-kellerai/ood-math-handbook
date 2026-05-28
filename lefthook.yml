@@ -140,9 +140,10 @@ pre-push:
       run: npx vitest run --passWithNoTests
 
     # Run Python tests before push (skip integration tests)
+    # Exit 5 = no tests collected (docs-only release); treat as success.
     - name: test-python
       glob: "**/*.py"
-      run: uv run pytest --tb=short -q -m "not integration"
+      run: uv run pytest --tb=short -q -m "not integration" || [ $? -eq 5 ]
 
 # Auto-versioning: bump versions in plugin files based on commit type
 # Runs before commit is finalized — modifies staged files and appends [auto-versioned]
