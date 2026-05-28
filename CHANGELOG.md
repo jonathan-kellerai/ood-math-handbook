@@ -7,12 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+### Changed
+
+### Fixed
+
+---
+
+## [0.1.0] - 2026-05-28
+
 ### Changed
 
 - **Repository scope narrowed to documentation only.** Removed the Vite React SPA, Python+Jinja2 docs-generator, generated HTML outputs (`docs/papers/`, `public/`, `dist/`), and all JS/CSS/HTML lint tooling (`biome.json`, `tsconfig.json`, `tailwind.config.js`, `postcss.config.js`, `vite.config.js`, `package.json`, `index.html`, `.htmlvalidate.json`, `.prettierrc.yaml`, `.stylelintrc.yaml`, `.remarkrc.yaml`, `DEPLOYMENT_SUMMARY.md`). Repository now holds the curated arXiv paper corpus + planned formal handbook only.
 
 ### Added
 
+- `HANDBOOK.md` — whitepaper synthesizing 10 OOD-detection-relevant mathematical frameworks from the 50-paper corpus into a single ~16,000-word document. Resolves the public-release blocker.
 - CITATION.cff (cff-version 1.2.0) for academic citation metadata.
 - CONTRIBUTING.md extracted from AGENTS.md conventions.
 
@@ -28,9 +39,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Paper-extraction utilities: `papers/batch_process_papers.py`, `papers/extract_papers.py` (ruff + mypy clean).
 - OSS metadata: LICENSE, CITATION.cff, CHANGELOG.md, CONTRIBUTING.md, AGENTS.md, CLAUDE.md.
 
-### Known Issues
+### Known issues
 
-- **Public-release blocker:** Formal mathematical handbook (whitepaper) not yet authored. Planned as `HANDBOOK.md` synthesizing the 10 OOD-detection-relevant mathematical frameworks across the corpus. Blocks Phase 6 public push.
+- Several Markdown summary bodies under `papers/extracted/` contain content from unrelated papers — an artifact of the PDF extraction pipeline. Affected frameworks: hyperbolic-embeddings (§7), graph-neural-networks (§8), spectral-methods (§9), and partial issues in quantization (§6) and system-optimization (§10). Per-paper claims in those handbook sections are anchored on arXiv IDs and `short_title` fields only; mathematical content is drawn from canonical first-principles treatments. Corpus re-extraction planned for v0.2.0.
+- YAML `title:` and `year:` fields in several summaries carry OCR artifacts. arXiv IDs and `arxiv_id:` fields are canonical and remain authoritative.
 
 ## [3.1.2] — 2026-05-20
 
