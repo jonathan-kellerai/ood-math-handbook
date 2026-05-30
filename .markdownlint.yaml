@@ -29,13 +29,11 @@ no-duplicate-heading:
 # MD025: Single H1 per document
 single-h1: true
 
-# MD041: First line should be a top-level heading
-# front_matter_title matches both generic "title:" AND Claude Code component
-# "name:" so that plugin SKILL.md, agent.md, and hooks.json files satisfy
-# this rule via their frontmatter — no project-level override needed.
-first-line-heading:
-  level: 1
-  front_matter_title: "^\\s*(title|name)\\s*[:=]"
+# MD041: First line should be a top-level heading — DISABLED.
+# CLAUDE.md's mandated first content line is `@AGENTS.md` (an import directive,
+# not a heading), matching the canonical .markdownlint-cli2.yaml (MD041: false).
+# Both configs must agree under markdownlint-cli2's auto-merge.
+first-line-heading: false
 
 # ============================================
 # Lists

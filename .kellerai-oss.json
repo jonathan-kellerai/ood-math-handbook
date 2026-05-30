@@ -1,6 +1,6 @@
 {
   "artifact_type": "markdown-spec",
-  "artifact_dir": ".",
+  "artifact_dir": "papers",
   "primary_validator": "markdownlint-cli2",
   "owner": "jonathan-kellerai"
 }
