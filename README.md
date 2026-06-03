@@ -79,3 +79,7 @@ See [`CITATION.cff`](CITATION.cff) for the machine-readable citation record.
 
 Agents reading this repo start at [AGENTS.md](AGENTS.md).
 Claude Code users: see [CLAUDE.md](CLAUDE.md), which imports `AGENTS.md`.
+
+## For agents
+
+See [AGENTS.md](AGENTS.md).
